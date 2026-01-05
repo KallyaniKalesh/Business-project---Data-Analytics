@@ -11,7 +11,6 @@ def get_income():
 def get_budget_data():
     categories = []
     planned = []
-
     print("\nEnter budget categories (type 'done' to finish):")
     while True:
         name = input("Category name: ")
@@ -20,7 +19,6 @@ def get_budget_data():
         amount = float(input(f"Planned amount for {name}: $"))
         categories.append(name)
         planned.append(amount)
-
     df = pd.DataFrame({
         "Category": categories,
         "Planned Amount": planned
@@ -53,7 +51,6 @@ def create_visuals(df):
 def generate_physical_planner(df, income, total, remaining):
     date = datetime.date.today()
     lines = []
-
     lines.append("PHYSICAL MONTHLY BUDGET PLANNER")
     lines.append(f"Date Created: {date}")
     lines.append("=" * 45)
@@ -61,12 +58,10 @@ def generate_physical_planner(df, income, total, remaining):
     lines.append("")
     lines.append("BUDGET CATEGORIES")
     lines.append("-" * 45)
-
     for _, row in df.iterrows():
         lines.append(
             f"{row['Category']:<20} | Planned: ${row['Planned Amount']:>7.2f}"
         )
-
     lines.append("-" * 45)
     lines.append(f"Total Budgeted: ${total:.2f}")
     lines.append(f"Remaining Money: ${remaining:.2f}")
